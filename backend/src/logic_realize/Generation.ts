@@ -4,6 +4,7 @@ import { Logger } from '../helper/Logger';
 import { AppError } from '../helper/AppError';
 import { ArkImage } from '../helper/ArkImage';
 import { ImageStore } from '../helper/ImageStore';
+import { Thumb } from '../helper/Thumb';
 import { AppConfig, LimitConfig, PriceConfig } from '../config/AppConfig';
 import { Account } from './Account';
 import { GenerationStruct, CallerCtx, GenerationRow, Plan } from '../logic_struct/GenerationStruct';
@@ -88,6 +89,9 @@ export class Generation extends GenerationStruct {
   }
   protected static _abs(rel: string): string {
     return ImageStore.absolute(rel);
+  }
+  protected static async _preview(abs: string): Promise<string | null> {
+    return Thumb.jpegBase64(abs);
   }
   protected static _url(r: GenerationRow): string {
     return `${AppConfig.PUBLIC_BASE}/i/${r.id}.${r.file?.endsWith('.png') ? 'png' : 'jpeg'}`;

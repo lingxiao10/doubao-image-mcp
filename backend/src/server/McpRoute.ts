@@ -71,7 +71,10 @@ function buildServer(ctx: CallerCtx, lang: Lang): McpServer {
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   }, async (args) => {
     try {
-      return text(describe(lang, await Generation.create(ctx, args)));
+      const r = await Generation.create(ctx, args);
+      const thumb = await Generation.preview(r.id);
+      const out = text(describe(lang, r));
+      return thumb ? { content: [...out.content, { type: 'image' as const, data: thumb, mimeType: 'image/jpeg' }] } : out;
     } catch (e) {
       const { code } = HttpJson.classify('mcp.generate_image', e);
       return text(errMsg(lang, code), true);

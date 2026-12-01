@@ -75,6 +75,11 @@ export class GenerationStruct {
     return { abs: this._abs(row.file), row };
   }
 
+  static async preview(id: string): Promise<string | null> {
+    if (!id) throw new AppError('BAD_PARAM', 400, 'Generation.preview: empty id');
+    return this._preview(this.file(id).abs);
+  }
+
   static view(r: GenerationRow): ImageView {
     return {
       id: r.id, url: this._url(r), page: this._page(r), prompt: r.prompt, width: r.width, height: r.height,
@@ -90,6 +95,7 @@ export class GenerationStruct {
   protected static _listDone(_accountId: string, _n: number): GenerationRow[] { throw new Error('Not implemented'); }
   protected static _load(_id: string): GenerationRow | undefined { throw new Error('Not implemented'); }
   protected static _abs(_rel: string): string { throw new Error('Not implemented'); }
+  protected static async _preview(_abs: string): Promise<string | null> { throw new Error('Not implemented'); }
   protected static _url(_r: GenerationRow): string { throw new Error('Not implemented'); }
   protected static _page(_r: GenerationRow): string { throw new Error('Not implemented'); }
 }
