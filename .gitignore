@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist.tmp/
+dist.old/
+data/
+.runtime-port
+*.log
+CLAUDE.md
+AGENTS.md
+mem.md
+frontend/public/index.html
+frontend/public/en/
+frontend/public/llms.txt
+frontend/public/skill.md
+frontend/public/robots.txt
+frontend/public/sitemap.xml

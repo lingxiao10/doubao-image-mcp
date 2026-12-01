@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "doubao-image": {
+      "type": "http",
+      "url": "https://tu.xfeixie.com/mcp",
+      "headers": { "Authorization": "Bearer ${DOUBAO_IMAGE_KEY:-}" }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* 控制台 */
+main { padding-bottom: 40px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { flex: 1 1 140px; background: var(--bg-1); border: 1px solid var(--bg-3); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; }
+.stat b { font-size: 1.4rem; }
+h3 { font-size: 0.98rem; margin: 16px 0 6px; }
+.packs { display: flex; gap: 8px; flex-wrap: wrap; }
+.pack { flex-direction: column; min-width: 110px; }
+.keyrow { align-items: center; }
+.key { flex: 1 1 220px; background: var(--bg-3); padding: 8px 10px; border-radius: 8px; word-break: break-all; }
+select { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--bg-3); background: var(--bg-1); color: var(--text-1); font: inherit; }
+.row label { display: inline-flex; align-items: center; gap: 6px; }
+.grid, .result { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+.tile { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text-2); }
+.tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: var(--bg-3); }
+.tile span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }

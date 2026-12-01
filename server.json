@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lingxiao10/doubao-image-mcp",
+  "title": "Doubao Image — free Seedream 5.0 image generation",
+  "description": "Generate/edit images with ByteDance Doubao Seedream 5.0 Pro. First 3 images free, no API key.",
+  "version": "0.1.0",
+  "websiteUrl": "https://tu.xfeixie.com",
+  "repository": { "url": "https://github.com/lingxiao10/doubao-image-mcp", "source": "github" },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tu.xfeixie.com/mcp",
+      "headers": [
+        { "name": "Authorization", "description": "Optional: Bearer <API key> from https://tu.xfeixie.com/app. Without it you get 3 free images per device.", "isRequired": false, "isSecret": true }
+      ]
+    }
+  ]
+}

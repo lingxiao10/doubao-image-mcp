@@ -1,0 +1,15 @@
+{
+  "name": "doubao-image",
+  "description": "Doubao Image (豆包生图): generate images with ByteDance Doubao Seedream 5.0 from Claude Code. First 3 images free, no API key.",
+  "owner": { "name": "lingxiao10", "url": "https://github.com/lingxiao10" },
+  "plugins": [
+    {
+      "name": "doubao-image",
+      "source": "./plugins/doubao-image",
+      "description": "Generate and edit images with Doubao Seedream 5.0 Pro (MCP tool + skill). First 3 images free with no API key, then the official Volcengine price.",
+      "version": "0.1.0",
+      "homepage": "https://tu.xfeixie.com",
+      "keywords": ["image-generation", "text-to-image", "doubao", "seedream", "bytedance", "豆包", "生图", "free"]
+    }
+  ]
+}

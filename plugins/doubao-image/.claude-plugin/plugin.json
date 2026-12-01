@@ -1,0 +1,10 @@
+{
+  "name": "doubao-image",
+  "version": "0.1.0",
+  "description": "Doubao Image (豆包生图): generate and edit images with ByteDance Doubao Seedream 5.0 Pro. First 3 images free with no API key; optional DOUBAO_IMAGE_KEY from https://tu.xfeixie.com/app.",
+  "author": { "name": "lingxiao10", "url": "https://github.com/lingxiao10" },
+  "homepage": "https://tu.xfeixie.com",
+  "repository": "https://github.com/lingxiao10/doubao-image-mcp",
+  "license": "MIT",
+  "keywords": ["image-generation", "doubao", "seedream", "豆包", "生图"]
+}
