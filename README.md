@@ -1,3 +1,5 @@
+<img src="docs/logo.png" width="72" align="right" alt="logo">
+
 # Doubao Image MCP · 豆包生图 MCP
 
 **Free image generation for Claude Code, Cursor, Codex and any MCP client, powered by ByteDance Doubao Seedream 5.0 Pro.**

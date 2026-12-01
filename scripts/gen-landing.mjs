@@ -39,6 +39,9 @@ function page(c) {
 <meta property="og:title" content="${esc(c.title)}">
 <meta property="og:description" content="${esc(c.description)}">
 <meta property="og:url" content="${BASE}${c.path}">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:image" content="${BASE}/icon-512.png">
 <link rel="stylesheet" href="/theme-light.css">
 <link rel="stylesheet" href="/theme-dark.css">
 <link rel="stylesheet" href="/landing.css">
