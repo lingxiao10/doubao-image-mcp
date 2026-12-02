@@ -62,7 +62,7 @@ function page(c) {
 <section class="card"><h2>${esc(c.faq_h)}</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <section class="card ai"><h2>${esc(c.ai_h)}</h2><p>${esc(c.ai_text)}</p></section>
 </main>
-<footer class="foot"><a href="/llms.txt">llms.txt</a><a href="/connect.md">${esc(c.foot_docs)}</a><a href="${GITHUB}">${esc(c.foot_github)}</a><a href="${c.alt_path}">${esc(c.alt_lang)}</a></footer>
+<footer class="foot"><a href="/llms.txt">llms.txt</a><a href="https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp">Glama</a><a href="/connect.md">${esc(c.foot_docs)}</a><a href="${GITHUB}">${esc(c.foot_github)}</a><a href="${c.alt_path}">${esc(c.alt_lang)}</a></footer>
 <script src="/landing.js"></script>
 </body>
 </html>

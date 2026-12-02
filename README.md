@@ -5,7 +5,7 @@
 **Free image generation for Claude Code, Cursor, Codex and any MCP client, powered by ByteDance Doubao Seedream 5.0 Pro.**
 **让 Claude Code / Cursor / Codex 直接用豆包 Seedream 5.0 生成图片。前 3 张免费，不用申请 API Key。**
 
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.lingxiao10%2Fdoubao--image--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=doubao-image) ![free trial](https://img.shields.io/badge/free-3%20images%2C%20no%20key-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+[![Doubao Image MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.lingxiao10%2Fdoubao--image--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=doubao-image) ![free trial](https://img.shields.io/badge/free-3%20images%2C%20no%20key-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 - **No API key, no signup for the first 3 images.** Sign up with email for 3 more.
 - Then pay the **official Volcengine price** — CNY 0.30 per standard image, 0.60 per HD image. No markup.
