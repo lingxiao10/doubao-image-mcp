@@ -10,6 +10,13 @@ import { PaymentStruct, PaymentOrderRow, JsapiInvokeParams } from '../logic_stru
 import type { OrderView, PayChannel, PackId } from '../../../shared/types';
 
 export class Payment extends PaymentStruct {
+  static usageStats(d: import('../helper/Sqlite').DB, since: number, until: number, excluded: string[]) {
+    return d.prepare(`SELECT count(*) orders, count(DISTINCT account_id) payers,
+      coalesce(sum(CASE WHEN currency='CNY' THEN amount_minor ELSE 0 END),0) cny,
+      coalesce(sum(CASE WHEN currency='USD' THEN amount_minor ELSE 0 END),0) usd, max(paid_at) lastPaid
+      FROM payment_order WHERE paid_at >= ? AND paid_at < ? AND status='paid' AND account_id NOT IN (SELECT value FROM json_each(?))`).get(since, until, JSON.stringify(excluded));
+  }
+
   protected static _validKey(key: string): boolean {
     return typeof key === 'string' && /^[\x21-\x7e]{1,128}$/.test(key);
   }

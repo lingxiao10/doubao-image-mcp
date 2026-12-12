@@ -14,6 +14,19 @@ import type { PaidBy } from '../../../shared/types';
 const DAY = 86400000;
 
 export class Generation extends GenerationStruct {
+  static usageStats(d: import('../helper/Sqlite').DB, since: number, until: number, excluded: string[], ips: string[]) {
+    return d.prepare(`WITH activity AS (SELECT account_id uid, created_at, source, ip FROM generation
+        WHERE created_at >= ? AND created_at < ? AND status='done'
+          AND (account_id IS NULL OR account_id NOT IN (SELECT value FROM json_each(?)))
+          AND ip NOT IN (SELECT value FROM json_each(?)))
+      SELECT count(*) actions, count(DISTINCT uid) active,
+        (SELECT count(*) FROM (SELECT uid FROM activity WHERE uid IS NOT NULL GROUP BY uid
+          HAVING count(DISTINCT date(created_at/1000,'unixepoch','+8 hours')) > 1)) returningUsers,
+        count(CASE WHEN source='mcp' OR source LIKE 'mcp %' THEN 1 END) calls,
+        count(DISTINCT CASE WHEN source='mcp' OR source LIKE 'mcp %' THEN ip END) mcpIps
+      FROM activity`).get(since, until, JSON.stringify(excluded), JSON.stringify(ips));
+  }
+
   // 参考图：公网 http(s) 地址或 data:image/...;base64，最多 4 张
   protected static _validRefs(refs: unknown): string[] {
     if (refs === undefined || refs === null) return [];
