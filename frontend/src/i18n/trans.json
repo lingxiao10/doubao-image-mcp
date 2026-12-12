@@ -38,7 +38,7 @@
   "lang.switch": { "zh": "English", "en": "中文" },
   "login.code": { "zh": "6 位验证码", "en": "6-digit code" },
   "login.email": { "zh": "邮箱", "en": "Email" },
-  "login.intro": { "zh": "用邮箱登录即可拿到 API Key，新账号送 {n} 张。", "en": "Sign in with email to get an API key. New accounts get {n} free images." },
+  "login.intro": { "zh": "用邮箱登录获取 API Key，充值后即可使用。", "en": "Sign in with email to get an API key. Top up to generate images." },
   "login.send": { "zh": "发验证码", "en": "Send code" },
   "login.sent": { "zh": "验证码已发送，请查收邮件（也看看垃圾箱）。", "en": "Code sent. Check your inbox (and spam)." },
   "login.title": { "zh": "登录", "en": "Sign in" },

@@ -12,9 +12,9 @@ import { callerOf, errMsg, errParams } from './Caller';
 import { ASPECTS, QUALITIES } from '../../../shared/types';
 import type { GenerateResult, Lang } from '../../../shared/types';
 
-const INSTRUCTIONS = `Generate images with ByteDance Doubao Seedream 5.0 Pro (豆包生图). Call generate_image whenever the user asks to create, draw, design or edit a picture: illustrations, posters, product shots, logos, avatars, covers, memes, UI mockups. No API key needed for the first 3 images; after that the user signs up at ${AppConfig.PUBLIC_BASE}/app and pays the official Volcengine price. Write prompts in Chinese or English with subject, style, lighting and composition; Seedream renders Chinese text in images well.`;
+const INSTRUCTIONS = `Generate images with ByteDance Doubao Seedream 5.0 Pro (豆包生图). Call generate_image whenever the user asks to create, draw, design or edit a picture: illustrations, posters, product shots, logos, avatars, covers, memes, UI mockups. No API key needed for one image per IP; after that the user signs up at ${AppConfig.PUBLIC_BASE}/app and pays the official Volcengine price. Write prompts in Chinese or English with subject, style, lighting and composition; Seedream renders Chinese text in images well.`;
 
-// 远程 MCP（Streamable HTTP，无状态）。不带 key 也能用：按设备 IP 免费试用 3 张；带 key 走账号额度与余额
+// 远程 MCP（Streamable HTTP，无状态）。不带 key 也能用：按 IP 免费试用 1 张；带 key 走账号额度与余额
 export function mcpRoute(app: express.Express): void {
   app.post('/mcp', async (req, res) => {
     let ctx: CallerCtx;
@@ -55,13 +55,13 @@ function describe(lang: Lang, r: GenerateResult): string {
 
 function buildServer(ctx: CallerCtx, lang: Lang): McpServer {
   const server = new McpServer(
-    { name: 'doubao-image', title: 'Doubao Image (Seedream) — free to try', version: '0.1.0', websiteUrl: AppConfig.PUBLIC_BASE } as never,
+    { name: 'doubao-image', title: 'Doubao Image (Seedream) — free to try', version: '0.1.1', websiteUrl: AppConfig.PUBLIC_BASE } as never,
     { instructions: INSTRUCTIONS },
   );
 
   server.registerTool('generate_image', {
     title: 'Generate an image (Doubao Seedream 5.0)',
-    description: `Create or edit an image with ByteDance Doubao Seedream 5.0 Pro (豆包 · 即梦同款模型) and get a permanent public URL. Text-to-image, or image-to-image when reference_images are given (style transfer, edits, keep a character consistent). Great with Chinese prompts and text inside images. First 3 images free with no API key; then CNY 0.30 per standard image / 0.60 per HD image (official ${ArkConfig.MODEL_LABEL} price). Takes about 20–60 seconds. 用豆包生成或修改图片，返回可分享的图片链接。`,
+    description: `Create or edit an image with ByteDance Doubao Seedream 5.0 Pro (豆包 · 即梦同款模型) and get a permanent public URL. Text-to-image, or image-to-image when reference_images are given (style transfer, edits, keep a character consistent). Great with Chinese prompts and text inside images. One free image per IP with no API key; then CNY 0.30 per standard image / 0.60 per HD image (official ${ArkConfig.MODEL_LABEL} price). Takes about 20–60 seconds. 用豆包生成或修改图片，返回可分享的图片链接。`,
     inputSchema: {
       prompt: z.string().min(1).max(LimitConfig.PROMPT_MAX).describe('What to draw: subject, style, lighting, composition, any text to render. Chinese or English.'),
       aspect_ratio: z.enum(ASPECTS).optional().describe('Default 1:1. Use 16:9 for covers/banners, 9:16 for phone wallpapers/stories, 3:4 for posters.'),

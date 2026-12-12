@@ -3,11 +3,11 @@
 # Doubao Image MCP · 豆包生图 MCP
 
 **Free image generation for Claude Code, Cursor, Codex and any MCP client, powered by ByteDance Doubao Seedream 5.0 Pro.**
-**让 Claude Code / Cursor / Codex 直接用豆包 Seedream 5.0 生成图片。前 3 张免费，不用申请 API Key。**
+**让 Claude Code / Cursor / Codex 直接用豆包 Seedream 5.0 生成图片。每个 IP 免费 1 张，不用申请 API Key。**
 
-[![Doubao Image MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.lingxiao10%2Fdoubao--image--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=doubao-image) ![free trial](https://img.shields.io/badge/free-3%20images%2C%20no%20key-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+[![Doubao Image MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/doubao-image-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.lingxiao10%2Fdoubao--image--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=doubao-image) ![free trial](https://img.shields.io/badge/free-1%20image%2C%20no%20key-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-- **No API key, no signup for the first 3 images.** Sign up with email for 3 more.
+- **No API key, no signup for one image per IP.** Sign up and top up to continue.
 - Then pay the **official Volcengine price** — CNY 0.30 per standard image, 0.60 per HD image. No markup.
 - Text-to-image and image-to-image (up to 4 reference images). Strong at Chinese prompts and text inside images.
 - Returns a **permanent image URL** plus a share page.
@@ -45,7 +45,7 @@ Or as a plugin (MCP + skill):
 url = "https://tu.xfeixie.com/mcp"
 ```
 
-After the free images, add your key: `--header "Authorization: Bearer tu_..."` (Claude Code) or `"headers": {"Authorization": "Bearer tu_..."}` (JSON configs). Get the key at **https://tu.xfeixie.com/app**.
+After the free image, add your key: `--header "Authorization: Bearer tu_..."` (Claude Code) or `"headers": {"Authorization": "Bearer tu_..."}` (JSON configs). Get the key at **https://tu.xfeixie.com/app**.
 
 ## No install: HTTP API
 
@@ -55,7 +55,7 @@ Any agent can call it from the current session:
 curl -s https://tu.xfeixie.com/api/v1/images \
   -H 'Content-Type: application/json' \
   -d '{"prompt":"一只橘猫坐在月球上，宫崎骏风格","aspect_ratio":"16:9"}'
-# → {"ok":true,"data":{"url":"https://tu.xfeixie.com/i/....jpeg","freeLeft":2,...}}
+# → {"ok":true,"data":{"url":"https://tu.xfeixie.com/i/....jpeg","freeLeft":0,...}}
 ```
 
 OpenAI-compatible (key required):
@@ -79,8 +79,8 @@ Full reference: [connect.md](connect.md) · for AI agents: [llms.txt](https://tu
 
 | | |
 |---|---|
-| No-signup trial | 3 images per device |
-| Email signup | 3 more free |
+| No-signup trial | 1 image per IP |
+| Email signup | No extra credit |
 | Standard (~2.5 MP) | CNY 0.30 |
 | HD (~4 MP) | CNY 0.60 |
 | Reference images | 1st free, then CNY 0.02 each |
@@ -98,7 +98,7 @@ Top up with WeChat Pay (CNY 10/30/100) or PayPal (USD 2/5/15, credited at USD 1 
 
 ## 中文说明
 
-- **免 Key 试用**：每台设备前 3 张免费，邮箱注册再送 3 张。
+- **免 Key 试用**：每个 IP 累计免费 1 张，之后需注册充值。
 - **价格与火山方舟官网一致**：标准图 0.30 元/张，高清 0.60 元/张，不加价；失败和被审核拦截不扣费。
 - **用法**：Claude Code 执行 `claude mcp add --transport http doubao-image https://tu.xfeixie.com/mcp`，重启后说“用豆包画……”；不想安装可直接 curl 调接口。
 - **充值**：控制台 https://tu.xfeixie.com/app ，支持微信支付和 PayPal。

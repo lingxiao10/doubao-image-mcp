@@ -1,7 +1,7 @@
 {
   "name": "doubao-image-mcp",
   "private": true,
-  "description": "Doubao Image MCP: remote MCP server and HTTP API that lets AI agents generate images with ByteDance Doubao Seedream 5.0. First 3 images free without an API key.",
+  "description": "Doubao Image MCP: remote MCP server and HTTP API that lets AI agents generate images with ByteDance Doubao Seedream 5.0. One free image per IP without an API key.",
   "scripts": {
     "start": "node scripts/start.mjs",
     "build": "node scripts/start.mjs --build-only",

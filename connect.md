@@ -4,8 +4,8 @@ Base URL: `https://tu.xfeixie.com`. All JSON. Generation takes 20–60 s.
 
 ## Authentication
 
-- No key: free trial, 3 images per device (client IP). Then `FREE_TRIAL_USED`.
-- With key: `Authorization: Bearer tu_...` (also `X-Api-Key` header or `?key=` query). Get a key at `/app` (email sign-in, 3 more free images).
+- No key: free trial, one image per client IP across all anonymous endpoints, lifetime, including previous use. Then `FREE_TRIAL_USED`.
+- With key: `Authorization: Bearer tu_...` (also `X-Api-Key` header or `?key=` query). Get a key at `/app` (email sign-in, top up to continue).
 - An invalid key is an error (`INVALID_KEY`), never silently downgraded to the trial.
 
 ## Envelope
@@ -51,8 +51,8 @@ Price (CNY fen, same as Volcengine `doubao-seedream-5-0-pro`): standard 30, hd 6
 | BAD_PROMPT / BAD_ASPECT / BAD_QUALITY / BAD_REFERENCE / BAD_PARAM | 400 | invalid input |
 | CONTENT_REJECTED | 400 | blocked by Volcengine safety filter, not charged |
 | INVALID_KEY | 401 | unknown API key |
-| FREE_TRIAL_USED | 401 | 3 trial images used on this device — sign up for a key |
-| FREE_TRIAL_BUSY | 401 | daily trial pool exhausted — sign up for a key |
+| FREE_TRIAL_USED | 401 | trial already used by this IP — sign up for a key |
+| FREE_TRIAL_BUSY | 401 | rolling 24-hour trial pool exhausted (300 images across all IPs by default) — sign up for a key |
 | AUTH_REQUIRED | 401 | console session missing |
 | INSUFFICIENT_BALANCE | 402 | top up at /app |
 | NOT_FOUND | 404 | |

@@ -71,7 +71,7 @@ function page(c) {
 
 const llms = `# Doubao Image MCP (豆包生图 MCP)
 
-> Image generation for AI agents with ByteDance Doubao Seedream 5.0 Pro. First 3 images free with no API key and no signup. Then CNY 0.30 per standard image / 0.60 per HD image (official Volcengine price, no markup). Unofficial wrapper of the official Volcengine Ark API.
+> Image generation for AI agents with ByteDance Doubao Seedream 5.0 Pro. One free image per IP with no API key and no signup. Then CNY 0.30 per standard image / 0.60 per HD image (official Volcengine price, no markup). Unofficial wrapper of the official Volcengine Ark API.
 
 ## Use it right now (no install, no key)
 
@@ -79,11 +79,11 @@ POST ${BASE}/api/v1/images
 Content-Type: application/json
 {"prompt": "a corgi astronaut floating above the moon, watercolor", "aspect_ratio": "1:1", "quality": "standard"}
 
-Response: {"ok": true, "data": {"url": "${BASE}/i/<id>.jpeg", "page": "${BASE}/i/<id>", "width": 1600, "height": 1600, "freeLeft": 2, ...}}
+Response: {"ok": true, "data": {"url": "${BASE}/i/<id>.jpeg", "page": "${BASE}/i/<id>", "width": 1600, "height": 1600, "freeLeft": 0, ...}}
 Takes 20–60 s. aspect_ratio: 1:1 4:3 3:4 16:9 9:16 3:2 2:3 21:9. quality: standard | hd. reference_images: up to 4 http(s) URLs or data:image/...;base64 strings for image-to-image editing.
 Download: curl -L -o image.jpeg <url>
 
-Errors: {"ok": false, "code": "...", "msg": "human-readable instructions"}. FREE_TRIAL_USED (401) means the 3 free images for this device are used: the user signs up at ${BASE}/app (3 more free), then send Authorization: Bearer <key>. INSUFFICIENT_BALANCE (402): the user tops up at ${BASE}/app. Blocked or failed generations are not charged.
+Errors: {"ok": false, "code": "...", "msg": "human-readable instructions"}. FREE_TRIAL_USED (401) means the free image for this IP has been used: the user signs up at ${BASE}/app, then send Authorization: Bearer <key>. INSUFFICIENT_BALANCE (402): the user tops up at ${BASE}/app. Blocked or failed generations are not charged.
 
 ## Install as an MCP server
 

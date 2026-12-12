@@ -35,9 +35,9 @@ export const PriceConfig = {
   STANDARD_FEN: 30,
   HD_FEN: 60,
   EXTRA_REF_FEN: 2,
-  // 2026-12-11 负责人要求控费：Seedream 只允许飞写平台作品生成使用，免费试用/注册赠送默认关闭（env 可显式打开）
-  FREE_TRIAL_PER_IP: Number(process.env.TU_FREE_PER_IP ?? 0),
-  FREE_TRIAL_DAILY_CAP: Number(process.env.TU_FREE_DAILY_CAP ?? 0),
+  // 匿名按 IP 累计，另受全站滚动 24 小时上限约束。注册不额外赠送。
+  FREE_TRIAL_PER_IP: Number(process.env.TU_FREE_PER_IP ?? 1),
+  FREE_TRIAL_DAILY_CAP: Number(process.env.TU_FREE_DAILY_CAP ?? 300),
   FREE_ON_SIGNUP: Number(process.env.TU_FREE_ON_SIGNUP ?? 0),
   USD_TO_FEN: 700,
   PACKS: [

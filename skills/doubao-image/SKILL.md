@@ -1,11 +1,11 @@
 ---
 name: doubao-image
-description: Generate or edit images with ByteDance Doubao Seedream 5.0 (豆包生图). Use when the user asks to create, draw, design, illustrate or edit a picture, poster, logo, avatar, cover, product shot, wallpaper or meme, or mentions 豆包/Seedream/即梦 image generation. First 3 images are free with no API key.
+description: Generate or edit images with ByteDance Doubao Seedream 5.0 (豆包生图). Use when the user asks to create, draw, design, illustrate or edit a picture, poster, logo, avatar, cover, product shot, wallpaper or meme, or mentions 豆包/Seedream/即梦 image generation. One image per IP is free with no API key.
 ---
 
 # Doubao Image (豆包生图)
 
-Generate images with Doubao Seedream 5.0 Pro through a hosted HTTP API. No install and no key are needed for the first 3 images.
+Generate images with Doubao Seedream 5.0 Pro through a hosted HTTP API. No install and no key are needed for one image per IP.
 
 ## Generate
 
@@ -23,7 +23,7 @@ curl -s https://tu.xfeixie.com/api/v1/images \
 
 ## When it fails
 
-- `FREE_TRIAL_USED` or `FREE_TRIAL_BUSY`: the free trial is used. Tell the user to sign up at https://tu.xfeixie.com/app with an email (3 more free images), copy the API key and set `export DOUBAO_IMAGE_KEY=tu_...`, then retry. Price after that: CNY 0.30 per standard image, 0.60 per HD (official Volcengine price).
+- `FREE_TRIAL_USED` or `FREE_TRIAL_BUSY`: the free trial is used. Tell the user to sign up at https://tu.xfeixie.com/app with an email, copy the API key and set `export DOUBAO_IMAGE_KEY=tu_...`, then retry. Price after that: CNY 0.30 per standard image, 0.60 per HD (official Volcengine price).
 - `INSUFFICIENT_BALANCE`: ask the user to top up at https://tu.xfeixie.com/app (WeChat Pay or PayPal).
 - `CONTENT_REJECTED`: rephrase the prompt; nothing was charged.
 

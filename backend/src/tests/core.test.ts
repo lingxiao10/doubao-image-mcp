@@ -1,4 +1,4 @@
-import { test, before } from 'node:test';
+import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,6 +18,7 @@ const { Payment } = require('../logic_realize/Payment') as typeof import('../log
 const { ArkImage } = require('../helper/ArkImage') as typeof import('../helper/ArkImage');
 const { db } = require('../helper/Sqlite') as typeof import('../helper/Sqlite');
 
+after(() => { db().close(); fs.rmSync(tmp, { recursive: true, force: true }); });
 let fail = false;
 before(() => {
   Migrations.up();
@@ -39,26 +40,27 @@ test('plan prices standard, hd and extra references', () => {
   assert.throws(() => Generation.plan({ prompt: 'x', reference_images: ['file:///etc/passwd'] }), /BAD_REFERENCE/);
 });
 
-test('anonymous trial: 3 per IP, failures do not count', async () => {
+test('anonymous trial: one per IP, failures do not count', async () => {
   fail = true;
   await assert.rejects(Generation.create(anon('1.1.1.1'), { prompt: 'a' }), /GENERATION_FAILED/);
   fail = false;
-  for (let i = 0; i < 3; i++) {
-    const r = await Generation.create(anon('1.1.1.1'), { prompt: 'a' + i });
-    assert.equal(r.paidBy, 'free_trial');
-    assert.equal(r.freeLeft, 2 - i);
-    assert.equal(r.balanceFen, null);
-  }
-  await assert.rejects(Generation.create(anon('1.1.1.1'), { prompt: 'b' }), /FREE_TRIAL_USED/);
+  const ip = anon('1.1.1.1');
+  assert.equal(Generation.quota(ip).freeLeft, 1);
+  const first = Generation.create({ ...ip, source: 'mcp' }, { prompt: 'a' });
+  await assert.rejects(Generation.create({ ...ip, source: 'rest' }, { prompt: 'b' }), /FREE_TRIAL_USED/);
+  const r = await first;
+  assert.equal(r.paidBy, 'free_trial');
+  assert.equal(r.freeLeft, 0);
+  assert.equal(r.balanceFen, null);
+  await assert.rejects(Generation.create(ip, { prompt: 'b' }), /FREE_TRIAL_USED/);
   const other = await Generation.create(anon('2.2.2.2'), { prompt: 'c' });
-  assert.equal(other.freeLeft, 2);
+  assert.equal(other.freeLeft, 0);
 });
 
-test('account: free images, then balance, refunds on failure', async () => {
+test('account: no signup credit, paid balance, refunds on failure', async () => {
   const a = Account.findOrCreateByEmail('t@example.com');
-  assert.equal(a.free_left, 3);
+  assert.equal(a.free_left, 0);
   const ctx = () => ({ account: Account.byId(a.id), ip: '3.3.3.3', source: 'test' });
-  for (let i = 0; i < 3; i++) assert.equal((await Generation.create(ctx(), { prompt: 'f' + i })).paidBy, 'free_account');
   await assert.rejects(Generation.create(ctx(), { prompt: 'g' }), /INSUFFICIENT_BALANCE/);
   Account.credit(a.id, 100, 'test');
   const r = await Generation.create(ctx(), { prompt: 'h' });
@@ -69,7 +71,7 @@ test('account: free images, then balance, refunds on failure', async () => {
   await assert.rejects(Generation.create(ctx(), { prompt: 'i', quality: 'hd' }), /GENERATION_FAILED/);
   fail = false;
   assert.equal(Account.byId(a.id)!.balance_fen, 70);
-  assert.equal(Generation.list(a.id, 10).length, 4);
+  assert.equal(Generation.list(a.id, 10).length, 1);
 });
 
 test('payment settles once and credits the pack', async () => {
