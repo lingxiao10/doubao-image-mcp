@@ -54,14 +54,17 @@ function describe(lang: Lang, r: GenerateResult): string {
 }
 
 function buildServer(ctx: CallerCtx, lang: Lang): McpServer {
+  const { signup, mcp } = errParams();
+  const command = `codex mcp add doubao-image --url ${mcp} --bearer-token-env-var DOUBAO_IMAGE_API_KEY`;
+  const guide = t(lang, 'mcp.codex', { signup, command });
   const server = new McpServer(
-    { name: 'doubao-image', title: 'Doubao Image (Seedream) — free to try', version: '0.1.1', websiteUrl: AppConfig.PUBLIC_BASE } as never,
-    { instructions: INSTRUCTIONS },
+    { name: 'doubao-image', title: 'Doubao Image (Seedream) — free to try', version: '0.1.2', websiteUrl: AppConfig.PUBLIC_BASE } as never,
+    { instructions: INSTRUCTIONS + "\n" + guide },
   );
 
   server.registerTool('generate_image', {
     title: 'Generate an image (Doubao Seedream 5.0)',
-    description: `Create or edit an image with ByteDance Doubao Seedream 5.0 Pro (豆包 · 即梦同款模型) and get a permanent public URL. Text-to-image, or image-to-image when reference_images are given (style transfer, edits, keep a character consistent). Great with Chinese prompts and text inside images. One free image per IP with no API key; then CNY 0.30 per standard image / 0.60 per HD image (official ${ArkConfig.MODEL_LABEL} price). Takes about 20–60 seconds. 用豆包生成或修改图片，返回可分享的图片链接。`,
+    description: `Create or edit an image with ByteDance Doubao Seedream 5.0 Pro (豆包 · 即梦同款模型) and get a permanent public URL. Text-to-image, or image-to-image when reference_images are given (style transfer, edits, keep a character consistent). Great with Chinese prompts and text inside images. One free image per IP with no API key; then CNY 0.30 per standard image / 0.60 per HD image (official ${ArkConfig.MODEL_LABEL} price). Takes about 20–60 seconds. 用豆包生成或修改图片，返回可分享的图片链接。\n${guide}`,
     inputSchema: {
       prompt: z.string().min(1).max(LimitConfig.PROMPT_MAX).describe('What to draw: subject, style, lighting, composition, any text to render. Chinese or English.'),
       aspect_ratio: z.enum(ASPECTS).optional().describe('Default 1:1. Use 16:9 for covers/banners, 9:16 for phone wallpapers/stories, 3:4 for posters.'),
@@ -77,13 +80,13 @@ function buildServer(ctx: CallerCtx, lang: Lang): McpServer {
       return thumb ? { content: [...out.content, { type: 'image' as const, data: thumb, mimeType: 'image/jpeg' }] } : out;
     } catch (e) {
       const { code } = HttpJson.classify('mcp.generate_image', e);
-      return text(errMsg(lang, code), true);
+      return text(errMsg(lang, code) + (code.startsWith('FREE_TRIAL_') ? '\n' + guide : ''), true);
     }
   });
 
   server.registerTool('get_account', {
     title: 'Check free images and balance',
-    description: 'Show how many free images are left and the current balance for this API key (or for this device when no key is set), plus where to sign up or top up. 查看剩余免费张数与余额。',
+    description: 'Show how many free images are left and the current balance for this API key (or for this device when no key is set), plus where to sign up or top up. 查看剩余免费张数与余额。\n' + guide,
     inputSchema: {},
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async () => {
@@ -91,7 +94,7 @@ function buildServer(ctx: CallerCtx, lang: Lang): McpServer {
     const p = errParams();
     return text(ctx.account
       ? t(lang, 'mcp.account.signed', { email: ctx.account.email, left: q.freeLeft, balance: yuan(q.balanceFen ?? 0), signup: p.signup })
-      : t(lang, 'mcp.account.anon', { left: q.freeLeft, signup: p.signup }));
+      : t(lang, 'mcp.account.anon', { left: q.freeLeft }) + '\n' + guide);
   });
 
   return server;

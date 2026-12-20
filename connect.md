@@ -32,7 +32,7 @@ Price (CNY fen, same as Volcengine `doubao-seedream-5-0-pro`): standard 30, hd 6
 - `GET /api/v1/account` → `{ signedIn, freeLeft, balanceFen }`
 - `GET /api/v1/pricing` → prices and signup URL
 - `POST /v1/images/generations` — OpenAI-compatible. Body `{ prompt, size?: "WxH", quality?: "standard"|"hd", image?: string|string[] }` (size maps to the nearest supported aspect). Returns `{ created, data: [{ url, revised_prompt }] }`; errors `{ error: { message, type, code } }`.
-- `POST /mcp` — Streamable HTTP MCP (stateless, POST only). Tools: `generate_image(prompt, aspect_ratio?, quality?, reference_images?)`, `get_account()`. Works without a key (trial).
+- `POST /mcp` — Streamable HTTP MCP (stateless, POST only). Tools: `generate_image(prompt, aspect_ratio?, quality?, reference_images?)`, `get_account()`. Works without a key (trial). Anonymous get_account includes email sign-in and Codex setup. Store the key locally as DOUBAO_IMAGE_API_KEY and run `codex mcp add doubao-image --url https://tu.xfeixie.com/mcp --bearer-token-env-var DOUBAO_IMAGE_API_KEY`. Start a new session.
 - `GET /i/<id>.jpeg|png` image file; `GET /i/<id>` share page.
 
 ## Web console (cookie session `tu_sid`)
